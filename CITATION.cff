@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this software in research, please cite it as below."
+type: software
+title: "Don't Pick Up: A Browser-Based Game for Studying Distracted Two-Wheeler Riding"
+authors:
+  - family-names: "Pattanaik"
+    given-names: "Vishwajeet"
+    affiliation: "Indian Institute of Science (IISc)"
+url: "https://github.com/vpattanaik/dont-pick-up"
+repository-code: "https://github.com/vpattanaik/dont-pick-up"
+license: MIT
+date-released: "2026-12-08"
+version: "1.0.0"
+keywords:
+  - distracted riding
+  - two-wheeler safety
+  - motor interference
+  - behavioral research instrument
+  - decision-making
+  - road safety
+  - India
+abstract: >-
+  A browser-based behavioral research instrument for studying
+  decision-making and motor interference during distracted
+  two-wheeler riding. Answering a phone call disables one
+  steering direction, capturing the decision to pick up, the
+  motor consequences of picking up, and the adaptive strategies
+  players develop under escalating pressure. All experimental
+  parameters are configurable, enabling within-subjects and
+  between-subjects designs across different pressure profiles.

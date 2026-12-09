@@ -2,7 +2,7 @@
 
 A browser-based behavioral research instrument for studying decision-making and motor interference during distracted two-wheeler riding. Players control a two-wheeler through Indian traffic while phone calls arrive at increasing frequency. Each call offers a small time bonus but disables one steering direction for eight seconds. The game captures the decision to answer, the motor consequences of answering, and the adaptive strategies players develop. It produces behavioral data at a resolution and scale that neither crash databases, surveys, nor physical simulators can match.
 
-**Play the game:** `https://vpattanaik.github.io/dont-pick-up`
+**Play the game:** [`https://vpattanaik.github.io/dont-pick-up/`](https://vpattanaik.github.io/dont-pick-up/)
 
 ## What this instrument measures
 

@@ -66,6 +66,13 @@ canvas#gc{width:100%;height:100%;display:block;position:absolute;top:0;left:0;z-
 .esi .sv{font-family:'Share Tech Mono',monospace;font-size:24px;color:#fff;margin-top:2px}
 .bad{color:#ff8855!important}.good{color:#ccb31a!important}
 #shareBtn{background:#2a8acd!important;margin-top:8px;font-size:16px;display:none}
+#share-head,#share-foot{display:none}
+#share-head{text-align:center;margin-bottom:16px}
+#share-head h1{font-size:clamp(28px,7vw,42px);color:#3daaee;text-transform:uppercase;line-height:1.1;margin-bottom:4px}
+#share-head .sub{margin-bottom:0;font-size:clamp(10px,2.5vw,13px)}
+#share-foot{text-align:center;margin-top:16px}
+#share-foot .cta{font-size:clamp(16px,4vw,22px);color:#e0eaf4;text-transform:uppercase;line-height:1.4;margin-bottom:8px}
+#share-foot .url{font-family:'Share Tech Mono',monospace;font-size:clamp(10px,2.5vw,13px);color:#3daaee}
 </style>
 </head>
 <body>
@@ -77,7 +84,8 @@ canvas#gc{width:100%;height:100%;display:block;position:absolute;top:0;left:0;z-
 <div id="fo"></div><div id="ft"></div>
 <div id="ss" class="scr"><h1>Don't<br>Pick Up.</h1><div class="sub">A distracted riding experiment</div><div class="tag">Ride a scooter through Indian traffic<br>Keep both hands on the handlebar<br>Your phone will ring — don't pick up</div><button class="sbtn" id="startBtn">Tap to ride</button><div id="ch"></div><div class="attrib">Developed by <a href="https://vpattanaik.github.io/" target="_blank" rel="noopener">Vishwajeet Pattanaik</a> · <a href="https://cistup.iisc.ac.in/" target="_blank" rel="noopener">CiSTUP, IISc</a></div></div>
 <div id="tut" class="scr" style="display:none"><h1>How to ride</h1><div class="tut-box"><div class="tt">Steering</div><div class="td" id="tutS">Hold <b>A + D</b> together to ride straight and balanced<br>Briefly release <b>A</b> then re-press to shift left<br>Briefly release <b>D</b> then re-press to shift right</div></div><div class="tut-box"><div class="tt" style="color:#ff9955">Balance</div><div class="td">Release both keys and you'll <b>fall over!</b><br>Keep at least one hand on the handlebar<br><small style="opacity:0.7">Tip: you have 1.5 seconds before you fall — quick release and re-tap!</small></div></div><div class="tut-box"><div class="tt" style="color:#22cc44">Phone calls</div><div class="td" id="tutP">Your phone will ring — hold <b>P</b> to answer<br>One hand leaves the handlebar — you can't steer that direction</div></div><div class="tut-box"><div class="tt">Time = life</div><div class="td">You start with 5 minutes — every incident costs time</div><div class="tut-pills"><span class="tp bad">Crash -20s</span><span class="tp bad">Pothole -8s</span><span class="tp bad">Missed call -5s</span><span class="tp bad">Hung up -5s</span><span class="tp bad">Crash on call -25s</span><span class="tp good">Call answered +3-8s</span></div></div><button class="sbtn" id="tutBtn" style="margin-top:16px">Start riding</button></div>
-<div id="es" class="scr" style="display:none"><div class="eb"><h2 id="et">Ride over</h2><div class="ehl"><div class="pn2">The Traffic Times <span style="color:#bb3311;float:right">Breaking</span></div><div class="ht" id="eht"></div></div><div class="est"><div class="esi"><div class="sl">Survived</div><div class="sv" id="esv">0:00</div></div><div class="esi"><div class="sl">Incidents</div><div class="sv bad" id="ecr">0</div></div><div class="esi"><div class="sl">Answered</div><div class="sv" id="eca">0</div></div></div><div class="est"><div class="esi"><div class="sl">Time lost</div><div class="sv bad" id="etl">0s</div></div><div class="esi"><div class="sl">Time gained</div><div class="sv good" id="etg">0s</div></div></div><div class="est"><div class="esi"><div class="sl">Missed</div><div class="sv bad" id="emi">0</div></div><div class="esi"><div class="sl">Phone time</div><div class="sv" id="ept" style="color:#cc88ff">0s</div></div></div><div class="est" id="eoc-row" style="display:none"><div class="esi" style="width:100%"><div class="sl" style="color:#ddaaff">Crashes on phone</div><div class="sv" id="eoc" style="color:#cc88ff">0</div></div></div><button class="sbtn" id="restartBtn" style="width:100%">Ride again</button><button class="sbtn" id="shareBtn" style="width:100%">Share your ride</button><div class="attrib">Developed by <a href="https://vpattanaik.github.io/" target="_blank" rel="noopener">Vishwajeet Pattanaik</a> · <a href="https://cistup.iisc.ac.in/" target="_blank" rel="noopener">CiSTUP, IISc</a></div></div></div>
+<div id="es" class="scr" style="display:none"><div class="eb"><div id="share-head"><h1>Don't Pick Up.</h1><div class="sub">A distracted riding experiment</div></div><h2 id="et">Ride over</h2><div class="ehl"><div class="pn2">The Traffic Times <span style="color:#bb3311;float:right">Breaking</span></div><div class="ht" id="eht"></div></div><div class="est"><div class="esi"><div class="sl">Survived</div><div class="sv" id="esv">0:00</div></div><div class="esi"><div class="sl">Incidents</div><div class="sv bad" id="ecr">0</div></div><div class="esi"><div class="sl">Answered</div><div class="sv" id="eca">0</div></div></div><div class="est"><div class="esi"><div class="sl">Time lost</div><div class="sv bad" id="etl">0s</div></div><div class="esi"><div class="sl">Time gained</div><div class="sv good" id="etg">0s</div></div></div><div class="est"><div class="esi"><div class="sl">Missed</div><div class="sv bad" id="emi">0</div></div><div class="esi"><div class="sl">Phone time</div><div class="sv" id="ept" style="color:#cc88ff">0s</div></div></div><div class="est" id="eoc-row" style="display:none"><div class="esi" style="width:100%"><div class="sl" style="color:#ddaaff">Crashes on phone</div><div class="sv" id="eoc" style="color:#cc88ff">0</div></div></div><button class="sbtn" id="restartBtn" style="width:100%">Ride again</button><button class="sbtn" id="shareBtn" style="width:100%">Share your ride</button><div id="share-foot"><div class="cta">Think you can ride<br>distraction-free?</div><div class="url"></div></div><div class="attrib">Developed by <a href="https://vpattanaik.github.io/" target="_blank" rel="noopener">Vishwajeet Pattanaik</a> · <a href="https://cistup.iisc.ac.in/" target="_blank" rel="noopener">CiSTUP, IISc</a></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
 /**
@@ -224,28 +232,28 @@ if(S.crOnCall>0){document.getElementById('eoc-row').style.display='';document.ge
 var ti=S.cr+S.pt,hl,et;if(S.cr===0&&S.ca===0){et='Safe rider';hl='Rider ignores phone, reaches destination without a scratch — '+mn+'m '+sec+'s of clean driving.'}else if(S.cr===0&&S.ca>0){et='Lucky rider';hl='Rider answers '+S.ca+' call'+(S.ca>1?'s':'')+' while riding, somehow avoids all accidents in '+mn+'-minute commute.'}else if(S.crOnCall>0&&S.crOnCall>=Math.ceil(S.cr/2)){et='Phone hazard';var o2=[S.crOnCall+' of '+S.cr+' crash'+(S.cr>1?'es':'')+' happened while rider was on phone — only '+mn+'m '+sec+'s of a 5-minute ride.','"I can handle it," said rider before crashing '+S.crOnCall+' time'+(S.crOnCall>1?'s':'')+' while on phone. Survived '+mn+'m '+sec+'s.','Phone-distracted rider involved in '+ti+' incident'+(ti>1?'s':'')+' during '+mn+'-minute commute — '+S.crOnCall+' while talking.'];hl=o2[Math.floor(Math.random()*o2.length)]}else if(S.crOnCall>0){et='Ride over';hl='Rider crashes '+S.crOnCall+' time'+(S.crOnCall>1?'s':'')+' while on call, '+ti+' total incident'+(ti>1?'s':'')+' in '+mn+'m '+sec+'s ride.'}else if(ti>5){et='Road hazard';var o2=[ti+' incidents in '+mn+' minutes — "the road was chaos," says rider who survived '+mn+'m '+sec+'s.','Serial crasher: '+ti+' incidents in just '+mn+' minutes. Rider made it '+mn+'m '+sec+'s of a 5-minute commute.'];hl=o2[Math.floor(Math.random()*o2.length)]}else if(mn<2){et='Short ride';hl='Rider\'s commute ends after just '+mn+'m '+sec+'s — '+ti+' incident'+(ti>1?'s':'')+' in under 2 minutes.'}else{et='Ride over';var o2=['Rider survives '+mn+'m '+sec+'s through traffic — '+ti+' incident'+(ti>1?'s':'')+', '+(S.ca+S.ci)+' phone call'+(S.ca+S.ci>1?'s':'')+' along the way.',ti+' incident'+(ti>1?'s':'')+' in '+mn+' minutes — was answering '+S.ca+' call'+(S.ca>1?'s':'')+' worth the risk?'];hl=o2[Math.floor(Math.random()*o2.length)]}document.getElementById('et').textContent=et;document.getElementById('eht').textContent=hl;
 document.getElementById('shareBtn').style.display=C.share?'block':'none';document.getElementById('es').style.display='flex'}
 function btn(id,fn){var el=document.getElementById(id);if(!el)return;el.addEventListener('click',fn);el.addEventListener('touchend',function(e){e.preventDefault();fn()})}
-function mkShareCard(){var ch=S.crOnCall>0?1400:1310;var cv=document.createElement('canvas');cv.width=1080;cv.height=ch;var x=cv.getContext('2d');
-x.fillStyle='#1a3a5c';x.fillRect(0,0,1080,ch);
-x.strokeStyle='#1a7abd';x.lineWidth=3;x.beginPath();x.roundRect(40,40,1000,ch-80,12);x.stroke();
-x.textAlign='center';x.fillStyle='#3daaee';x.font='bold 72px "Archivo Black",Impact,sans-serif';x.fillText("DON'T PICK UP.",540,200);
-x.font='18px "Share Tech Mono",monospace';x.fillStyle='#aabbcc';x.fillText('A DISTRACTED RIDING EXPERIMENT',540,248);
-x.fillStyle='#dde8f0';x.beginPath();x.roundRect(80,310,920,140,10);x.fill();
-x.textAlign='left';x.font='13px "Share Tech Mono",monospace';x.fillStyle='#556';x.fillText('THE TRAFFIC TIMES',110,348);
-x.textAlign='right';x.fillStyle='#bb3311';x.fillText('BREAKING',970,348);
-x.textAlign='center';x.font='bold 26px "Archivo Black",Impact,sans-serif';x.fillStyle='#0d1f33';
-var hl=document.getElementById('eht').textContent,words=hl.split(' '),ln2='',ly=400;
-for(var wi=0;wi<words.length;wi++){var ts=ln2+words[wi]+' ';if(x.measureText(ts).width>820&&ln2!==''){x.fillText(ln2.trim(),540,ly);ly+=32;ln2=words[wi]+' '}else ln2=ts}x.fillText(ln2.trim(),540,ly);
-function sB(lx,ly,w,h,lb,vl,cl){x.fillStyle='rgba(255,255,255,.07)';x.beginPath();x.roundRect(lx,ly,w,h,8);x.fill();x.font='14px "Share Tech Mono",monospace';x.fillStyle='#aabbcc';x.textAlign='center';x.fillText(lb,lx+w/2,ly+32);x.font='bold 42px "Archivo Black",Impact,sans-serif';x.fillStyle=cl;x.fillText(vl,lx+w/2,ly+h-20)}
+btn('startBtn',showTut);btn('tutBtn',go);btn('restartBtn',go);btn('shareBtn',function(){
+var sb=document.getElementById('shareBtn');sb.textContent='Preparing...';sb.disabled=true;
+var sh=document.getElementById('share-head');var sf=document.getElementById('share-foot');
+sf.querySelector('.url').textContent=C.shareURL;
+sh.style.display='block';sf.style.display='block';
+document.getElementById('restartBtn').style.display='none';sb.style.display='none';
+var eb=document.querySelector('.eb');
+html2canvas(eb,{backgroundColor:'#1a3a5c',scale:2,useCORS:true}).then(function(cv){
+sh.style.display='none';sf.style.display='none';
+document.getElementById('restartBtn').style.display='block';sb.style.display='block';
+sb.textContent='Share your ride';sb.disabled=false;
 var mn=Math.floor(S.el/60),sec=Math.floor(S.el%60);
-sB(80,350,290,'SURVIVED',mn+':'+String(sec).padStart(2,'0'),'#fff');sB(395,350,290,'INCIDENTS',''+(S.cr+S.pt),'#ff8855');sB(710,350,290,'CALLS ANSWERED',''+S.ca,'#fff');
-sB(80,460,445,'TIME LOST','-'+Math.round(S.tL)+'s','#ff8855');sB(555,460,445,'TIME GAINED','+'+Math.round(S.tG)+'s','#ccb31a');
-if(S.crOnCall>0)sB(80,570,920,'CRASHES ON PHONE',''+S.crOnCall,'#cc88ff');
-var cy=S.crOnCall>0?720:640;
-x.font='bold 32px "Archivo Black",Impact,sans-serif';x.fillStyle='#e0eaf4';x.textAlign='center';x.fillText('THINK YOU CAN RIDE',540,cy);x.fillText('DISTRACTION-FREE?',540,cy+40);
-x.font='15px "Share Tech Mono",monospace';x.fillStyle='#3daaee';x.fillText(C.shareURL,540,cy+80);
-x.font='11px "Share Tech Mono",monospace';x.fillStyle='#667';x.fillText('Developed by Vishwajeet Pattanaik · CiSTUP, IISc',540,1010);
-return cv}
-btn('startBtn',showTut);btn('tutBtn',go);btn('restartBtn',go);btn('shareBtn',function(){var card=mkShareCard();var mn=Math.floor(S.el/60),sec=Math.floor(S.el%60);var txt='I survived '+mn+'m '+sec+'s on Don\'t Pick Up — '+(S.cr+S.pt)+' incidents';if(S.crOnCall>0)txt+=', '+S.crOnCall+' while on the phone';txt+='. Think you can ride distraction-free?\n'+C.shareURL;card.toBlob(function(blob){var file=new File([blob],'dont-pick-up-score.png',{type:'image/png'});if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({title:'Don\'t Pick Up',text:txt,files:[file]}).catch(function(){})}else{var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='dont-pick-up-score.png';a.click();try{navigator.clipboard.writeText(txt)}catch(e){}var sb=document.getElementById('shareBtn');sb.textContent='Image saved!';setTimeout(function(){sb.textContent='Share your ride'},2000)}},'image/png')});
+var txt='I survived '+mn+'m '+sec+'s on Don\'t Pick Up — '+(S.cr+S.pt)+' incidents';
+if(S.crOnCall>0)txt+=', '+S.crOnCall+' while on the phone';
+txt+='. Think you can ride distraction-free?\n'+C.shareURL;
+cv.toBlob(function(blob){var file=new File([blob],'dont-pick-up-score.png',{type:'image/png'});
+if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({title:'Don\'t Pick Up',text:txt,files:[file]}).catch(function(){})}
+else{var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='dont-pick-up-score.png';a.click();try{navigator.clipboard.writeText(txt)}catch(e){}
+sb.textContent='Image saved!';setTimeout(function(){sb.textContent='Share your ride'},2000)}},'image/png')
+}).catch(function(){sh.style.display='none';sf.style.display='none';
+document.getElementById('restartBtn').style.display='block';sb.style.display='block';
+sb.textContent='Share your ride';sb.disabled=false})});
 function rsz(){var w=window.innerWidth,h=window.innerHeight;R.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}
 window.addEventListener('resize',rsz);rsz();
 mkP();

@@ -173,12 +173,12 @@ if(k==='a'||k==='arrowleft'){if(S.pLC==='left'&&S.lcT>0){exLC('left');S.pLC=null
 if(k==='d'||k==='arrowright'){if(S.pLC==='right'&&S.lcT>0){exLC('right');S.pLC=null;S.lcT=0}S.rH=true}
 if(k==='p')pprs();if(k==='m')SFX.toggle()});
 document.addEventListener('keyup',function(e){var k=e.key.toLowerCase();
-if(k==='a'||k==='arrowleft'){S.lH=false;if(S.rH&&S.sD!=='left'&&S.ph==='playing'){S.pLC='left';S.lcT=C.lcWin}}
-if(k==='d'||k==='arrowright'){S.rH=false;if(S.lH&&S.sD!=='right'&&S.ph==='playing'){S.pLC='right';S.lcT=C.lcWin}}
+if(k==='a'||k==='arrowleft'){S.lH=false;if((S.rH||S.cAn)&&S.sD!=='left'&&S.ph==='playing'){S.pLC='left';S.lcT=C.lcWin}}
+if(k==='d'||k==='arrowright'){S.rH=false;if((S.lH||S.cAn)&&S.sD!=='right'&&S.ph==='playing'){S.pLC='right';S.lcT=C.lcWin}}
 if(k==='p')prel()});
 function addT(id,dn,up){var el=document.getElementById(id);if(!el)return;el.addEventListener('touchstart',function(e){e.preventDefault();dn();el.classList.add('pr')},{passive:false});el.addEventListener('touchend',function(e){e.preventDefault();up();el.classList.remove('pr')},{passive:false});el.addEventListener('touchcancel',function(e){e.preventDefault();up();el.classList.remove('pr')},{passive:false})}
-addT('bbl',function(){if(S.pLC==='left'&&S.lcT>0){exLC('left');S.pLC=null;S.lcT=0}S.lH=true},function(){S.lH=false;if(S.rH&&S.sD!=='left'&&S.ph==='playing'){S.pLC='left';S.lcT=C.lcWin}});
-addT('bbr',function(){if(S.pLC==='right'&&S.lcT>0){exLC('right');S.pLC=null;S.lcT=0}S.rH=true},function(){S.rH=false;if(S.lH&&S.sD!=='right'&&S.ph==='playing'){S.pLC='right';S.lcT=C.lcWin}});
+addT('bbl',function(){if(S.pLC==='left'&&S.lcT>0){exLC('left');S.pLC=null;S.lcT=0}S.lH=true},function(){S.lH=false;if((S.rH||S.cAn)&&S.sD!=='left'&&S.ph==='playing'){S.pLC='left';S.lcT=C.lcWin}});
+addT('bbr',function(){if(S.pLC==='right'&&S.lcT>0){exLC('right');S.pLC=null;S.lcT=0}S.rH=true},function(){S.rH=false;if((S.lH||S.cAn)&&S.sD!=='right'&&S.ph==='playing'){S.pLC='right';S.lcT=C.lcWin}});
 addT('pn',function(){pprs()},function(){prel()});
 var callers=['Mom','Dad','Home','Boss','Office','Work','Bank','Unknown','Delivery','College'];
 function pprs(){if(!S.cA||S.cAn)return;S.pH=true;S.cAn=true;S.sD=S.lH&&!S.rH?'right':(!S.lH&&S.rH?'left':(Math.random()<0.5?'left':'right'));S.pLC=null;S.lcT=0;var pn=document.getElementById('pn');pn.classList.remove('ring');pn.classList.add('ans');document.getElementById('pac').textContent=(S.sD==='left'?'Left':'Right')+' hand on phone — can\'t steer '+(S.sD==='left'?'left':'right')}

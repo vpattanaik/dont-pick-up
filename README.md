@@ -106,7 +106,16 @@ Release both buttons and the rider falls after 1.5 seconds. Hold only one button
 
 ## Citation
 
-> Vishwajeet Pattanaik. (2026). *Don't Pick Up: A Browser-Based Game for Studying Distracted Two-Wheeler Riding.* CiSTUP, IISc. https://github.com/vpattanaik/dont-pick-up
+If you use this instrument in published work, please cite it:
+
+```bibtex
+@software{dont_pick_up_2026,
+  title  = {Don't Pick Up: A Browser-Based Game for Studying Distracted Two-Wheeler Riding},
+  author = {Vishwajeet Pattanaik},
+  year   = {2026},
+  url    = {https://github.com/vpattanaik/dont-pick-up}
+}
+```
 
 ## License
 

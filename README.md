@@ -109,7 +109,7 @@ Release both buttons and the rider falls after 1.5 seconds. Hold only one button
 If you use this instrument in published work, please cite it:
 
 ```bibtex
-@software{dont_pick_up_2026,
+@software{pattanaik2026dontpickup,
   title  = {Don't Pick Up: A Browser-Based Game for Studying Distracted Two-Wheeler Riding},
   author = {Vishwajeet Pattanaik},
   year   = {2026},
